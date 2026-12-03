@@ -762,7 +762,7 @@ function endSession(){const r=Sx.res,m=r.reduce((a,x)=>a+x.m,0),mx=r.reduce((a,x
  $('app').innerHTML=`<div class="bar"><span class="ttl">${esc(Sx.title)}: done</span></div><div class="card center"><div class="big ${m===mx?'g':''}">${m} / ${mx}</div><p>${m===mx?'Perfect. Now keep the habits the same on every question.':m/mx>=.75?'Strong. This is the AL6 level. Keep going every day.':'Good effort. Every wrong answer you fixed today is a mark you will win in the exam.'}</p>
  ${weak.length?`<div class="mh">Questions to try again with new numbers</div>${[...new Set(weak.map(q=>q.name))].map(n=>`<div class="chip">${esc(n)}</div>`).join(' ')}`:''}<div class="btns"><button class="btn pri" onclick="go('home')">Back to Today</button>${Sx.topic?`<button class="btn" onclick="A.practice('${Sx.topic}')">5 more on this topic</button>`:''}</div></div>`;setNav(true)}
 /* ===== CLOUD SYNC (Supabase over plain web requests, no library). Off until the two values below are filled in ===== */
-const CLOUD={url:'__SUPABASE_URL__',key:'__SUPABASE_ANON_KEY__'};
+const CLOUD={url:'https://whxrdvqywantjcggnuhe.supabase.co',key:'sb_publishable_Wtrknrmm6MKt2aeYdDLGYA_eDTQgOIC'};
 const CK='adam_p6fm_cloud';
 const cloudOn=()=>/^https?:\/\//.test(CLOUD.url);
 let CS=null;try{CS=JSON.parse(localStorage.getItem(CK))}catch(e){}
@@ -783,7 +783,7 @@ async function cSync(){const t=await cTok();if(!t){if(!CS){renderLogin();return}
  let row=null;try{const r=await fetch(CLOUD.url+'/rest/v1/progress?select=state&limit=1',{headers:{apikey:CLOUD.key,Authorization:'Bearer '+t}});if(!r.ok)throw 0;const a=await r.json();row=a[0]||null}catch(e){cSet('☁ Offline: saved on this device only');render();return}
  if(row&&row.state&&row.state.v===1&&(row.state.mod||0)>(S.mod||0)){S=Object.assign(fresh(),row.state);_save0();cSet('☁ Loaded your progress from online');render();if(Date.now()-(S.mod||0)>1e3)toast('Progress loaded.')}
  else{await cPush();render()}}
-function renderLogin(){setNav(false);$('app').innerHTML=`<h1>Log in</h1><div class="card"><ul><li>Type the login your parent gave you</li><li>You only need to do this once on each device</li></ul><label>Email</label><input id="cem" type="email" autocomplete="username" inputmode="email"><label>Password</label><input id="cpw" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')A.cloudLogin()"><div class="btns"><button class="btn pri" onclick="A.cloudLogin()">Log in</button></div><p id="cmsg" class="sub"></p></div>`}
+function renderLogin(){setNav(false);$('app').innerHTML=`<h1>Log in</h1><div class="card"><ul><li>Type the login your parent gave you</li><li>You only need to do this once on each device</li></ul><label>Email</label><input id="cem" type="text" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false"><label>Password</label><input id="cpw" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')A.cloudLogin()"><div class="btns"><button class="btn pri" onclick="A.cloudLogin()">Log in</button></div><p id="cmsg" class="sub"></p></div>`}
 A.cloudLogin=async()=>{const em=($('cem').value||'').trim(),pw=$('cpw').value||'';if(!em||!pw){$('cmsg').textContent='Please type both the email and the password.';return}
  $('cmsg').textContent='Logging in…';
  try{const r=await fetch(CLOUD.url+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:CLOUD.key,'Content-Type':'application/json'},body:JSON.stringify({email:em,password:pw})});
