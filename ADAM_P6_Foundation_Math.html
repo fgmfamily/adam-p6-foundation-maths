@@ -1,5 +1,20 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Adam's P6 Foundation Maths</title>
+  <!-- ===== ADD-ON (AFM): SUPABASE SETTINGS - FILL THESE TWO VALUES ONLY ===== -->
+  <script>
+    window.AFM_CONFIG = {
+      SUPABASE_URL: "https://whxrdvqywantjcggnuhe.supabase.co",
+      SUPABASE_ANON_KEY: "sb_publishable_Wtrknrmm6MKt2aeYdDLGYA_eDTQgOIC" // PUBLIC key only. Never the secret or service key
+    };
+  </script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1e1b4b">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- ===== END ADD-ON (AFM) HEAD ===== -->
+
 <style>
 :root{--bg:#f3f6fb;--card:#fff;--ink:#1c2733;--sub:#5b6b7b;--pri:#2563eb;--ok:#2e9e5b;--no:#d9534f;--am:#e0a100;--line:#dbe3ee}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45;padding-bottom:84px}
@@ -914,4 +929,323 @@ load();
 document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 if(S.active&&Object.keys(S.active).length&&!location.hash){const id=Object.keys(S.active)[0];const d=TESTS.find(t=>t.id===id);if(d){view='tests'}}
 cloudBoot();
-</script></body></html>
+</script><style id="afm-style">
+/* ===== ADD-ON (AFM) STYLES: new parts start with .afm- or #afm; the original screens are restyled with CSS only ===== */
+body:not(.afm-on) #app,body:not(.afm-on) #nav{display:none!important}
+body.afm-on #nav{display:none!important}
+body.afm-on{padding-top:60px;padding-bottom:92px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:linear-gradient(180deg,var(--t,#eef2ff) 0,#fff 460px)!important}
+body.afm-on h1,body.afm-on h2,body.afm-on h3,body.afm-on button,body.afm-on .btn,body.afm-on .pill,body.afm-on .chip{font-family:'Lexend','Plus Jakarta Sans',sans-serif}
+body,#afmView,#afmLogin,#afmHdr,#afmNav{--c:#4f46e5;--c2:#a855f7;--t:#eef2ff;--d:#3730a3}
+body[data-sec=learn]{--c:#2563eb;--c2:#38bdf8;--t:#eff6ff;--d:#1e40af}
+body[data-sec=practise]{--c:#059669;--c2:#34d399;--t:#ecfdf5;--d:#065f46}
+body[data-sec=test]{--c:#ea580c;--c2:#fbbf24;--t:#fff7ed;--d:#9a3412}
+body[data-sec=review]{--c:#7c3aed;--c2:#c084fc;--t:#f5f3ff;--d:#5b21b6}
+body[data-sec=records]{--c:#0d9488;--c2:#2dd4bf;--t:#f0fdfa;--d:#115e59}
+body[data-sec=parent]{--c:#475569;--c2:#94a3b8;--t:#f1f5f9;--d:#1e293b}
+body.afm-on{--pri:var(--c)}
+/* header */
+#afmHdr{position:fixed;top:0;left:0;right:0;height:60px;z-index:50;display:none;align-items:center;justify-content:space-between;padding:0 18px;background:#1e1b4b;color:#fff;box-shadow:0 4px 16px -6px rgba(0,0,0,.5)}
+.afm-logo{display:flex;align-items:center;gap:8px;font:700 18px 'Lexend',sans-serif}.afm-logo span{font-size:26px}
+.afm-pills{display:flex;align-items:center;gap:8px}.afm-pill{background:rgba(255,255,255,.14);border-radius:99px;padding:6px 12px;font:600 13px 'Lexend',sans-serif;white-space:nowrap;color:#fff}
+.afm-sync{font:500 11px 'Lexend',sans-serif;padding:3px 9px;border-radius:99px;border:1px solid rgba(255,255,255,.25);color:#c7d2fe;white-space:nowrap}.afm-sync.warn{background:#fde047;color:#713f12;border-color:#fde047;font-weight:700}
+.afm-gearb{font-size:20px;background:rgba(255,255,255,.14);border:0;border-radius:50%;width:38px;height:38px;cursor:pointer;color:#fff}
+#afmGear{display:none;position:fixed;right:12px;top:64px;z-index:60;background:#fff;color:#0f172a;border-radius:16px;padding:14px;box-shadow:0 12px 30px -8px rgba(0,0,0,.4);min-width:200px}
+#afmGear .afm-fsr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+/* nav */
+#afmNav{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;display:none;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px -10px rgba(15,23,42,.35);border-radius:22px 22px 0 0}
+#afmNav button{flex:1;border:0;background:none;font:600 11px 'Lexend',sans-serif;color:#475569;padding:4px 1px;border-radius:12px;cursor:pointer}
+#afmNav button b{display:block;font-size:22px;font-weight:400;margin-bottom:2px}
+#afmNav button.on{background:var(--tc);color:var(--dc)}
+#afmNav button[data-t=home]{--tc:#e0e7ff;--dc:#3730a3}#afmNav button[data-t=learn]{--tc:#dbeafe;--dc:#1e40af}#afmNav button[data-t=practise]{--tc:#d1fae5;--dc:#065f46}#afmNav button[data-t=test]{--tc:#ffedd5;--dc:#9a3412}#afmNav button[data-t=review]{--tc:#ede9fe;--dc:#5b21b6}#afmNav button[data-t=records]{--tc:#ccfbf1;--dc:#115e59}#afmNav button[data-t=parent]{--tc:#e2e8f0;--dc:#1e293b}
+@media(min-width:900px){#afmNav{justify-content:center;gap:8px}#afmNav button{flex:0 1 120px;font-size:13px}}
+/* pages */
+#afmView{display:none;max-width:1180px;margin:0 auto;padding:18px 14px}
+.afm-wrap{max-width:860px;margin:0 auto}
+.afm-card,body.afm-on .card{background:#fff;border:2px solid #e8edf5;border-radius:22px;box-shadow:0 6px 16px -10px rgba(15,23,42,.25);padding:16px;margin:0 0 14px}
+.afm-card{margin-bottom:14px}
+.afm-h{font:700 17px 'Lexend',sans-serif;margin:0 0 8px;color:#0f172a}.afm-sub{font-size:13px;color:#64748b}
+.afm-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 14px}
+.afm-tt{border-left:6px solid var(--c);padding-left:12px}.afm-tt .afm-h{font-size:26px;color:var(--d);margin:0}
+.afm-back{font:600 14px 'Lexend',sans-serif;background:#fff;color:var(--d);border:2px solid var(--c2);border-radius:99px;padding:8px 16px;cursor:pointer;box-shadow:0 3px 0 var(--c2);white-space:nowrap}
+.afm-btn{font:500 14px 'Lexend',sans-serif;border:2px solid #cbd5e1;background:#f1f5f9;color:#0f172a;border-radius:14px;padding:10px 14px;cursor:pointer;margin:3px 3px 3px 0;box-shadow:0 3px 0 #cbd5e1;transition:transform .08s}
+.afm-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #cbd5e1}
+.afm-btn.pri{background:var(--c);border-color:var(--d);box-shadow:0 3px 0 var(--d);color:#fff;font-weight:600}
+.afm-btn.warn{background:#fffbeb;border-color:#fcd34d;color:#92400e;box-shadow:0 3px 0 #fcd34d}
+.afm-btn[disabled]{opacity:.5;cursor:not-allowed}
+.afm-in{font:inherit;font-size:16px;width:100%;box-sizing:border-box;padding:11px 12px;border:2px solid #cbd5e1;border-radius:14px;margin:4px 0 10px;background:#fff}
+.afm-ul{margin:4px 0 0 18px;padding:0;font-size:14px;color:#334155;line-height:1.7}
+.afm-bar{height:12px;border-radius:99px;background:#e2e8f0;overflow:hidden}.afm-bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--c2));border-radius:99px;transition:width .3s}
+.afm-bar.thick{height:16px;margin:0 0 12px}
+.afm-chip{display:inline-block;font:600 12px 'Lexend',sans-serif;padding:3px 10px;border-radius:99px;border:1px solid var(--c2);background:var(--t);color:var(--d);margin:0 4px 4px 0}
+.afm-chip.amb{background:#fffbeb;border-color:#fde68a;color:#92400e}.afm-chip.grn{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}.afm-chip.red{background:#fff1f2;border-color:#fecdd3;color:#9f1239}
+.afm-msg{font-size:13px;padding:8px 10px;border-radius:10px;margin:6px 0;display:none}.afm-msg.err{display:block;background:#fff1f2;color:#9f1239;border:1px solid #fecdd3}.afm-msg.okk{display:block;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0}
+#afmLogin{position:fixed;inset:0;z-index:70;overflow:auto;background:linear-gradient(160deg,#eef2ff,#fdf2f8 60%,#fff);display:none;padding:18px 12px}
+#afmToast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:#0f172a;color:#fff;font-size:13px;padding:9px 14px;border-radius:12px;z-index:90;display:none;max-width:90%}
+/* hero */
+.afm-hero{display:grid;grid-template-columns:1fr;gap:16px;background:linear-gradient(135deg,#312e81,#6d28d9 55%,#db2777);color:#fff;border-radius:26px;padding:22px;margin-bottom:18px;box-shadow:0 18px 36px -16px #4c1d95;position:relative;overflow:hidden}
+.afm-hero:before{content:'';position:absolute;border-radius:50%;background:rgba(255,255,255,.07);width:260px;height:260px;right:-60px;top:-90px}.afm-hero>*{position:relative;z-index:1}
+.afm-hrow{display:flex;align-items:center;gap:14px;margin-bottom:14px}.afm-mascot{width:64px;height:64px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:38px;box-shadow:0 5px 0 rgba(0,0,0,.2);flex:none}
+.afm-hi{font:700 28px 'Lexend',sans-serif}.afm-sub2{font-size:15px;opacity:.92;margin:2px 0 0}
+.afm-cta{display:block;width:100%;font:700 20px 'Lexend',sans-serif;color:#4c1d95;background:#fde047;border:0;border-radius:18px;padding:18px;cursor:pointer;box-shadow:0 5px 0 #ca8a04;transition:transform .08s}.afm-cta:active{transform:translateY(3px);box-shadow:0 2px 0 #ca8a04}.afm-cta small{display:block;font:500 13px 'Plus Jakarta Sans',sans-serif;opacity:.8}
+.afm-lv{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;font-size:13px}.afm-lv span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 12px}.afm-lv span.sel{background:#fff;color:#4c1d95;font-weight:700}
+.afm-side{display:flex;align-items:center;justify-content:center;gap:18px}
+.afm-ring{--p:0;width:130px;height:130px;border-radius:50%;background:conic-gradient(#fde047 calc(var(--p)*1%),rgba(255,255,255,.22) 0);display:flex;align-items:center;justify-content:center;flex:none}
+.afm-ring>div{width:100px;height:100px;border-radius:50%;background:#3b1d8a;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}.afm-ring b{font:700 24px 'Lexend',sans-serif}.afm-ring span{font-size:11px;opacity:.85;max-width:80px;line-height:1.2}
+.afm-mini{display:flex;flex-direction:column;gap:8px;font-size:14px}.afm-mini>div{background:rgba(255,255,255,.16);border-radius:14px;padding:8px 14px}.afm-mini b{font-size:18px}
+.afm-sec{font:700 18px 'Lexend',sans-serif;color:#312e81;margin:6px 4px 10px;display:flex;align-items:center;gap:10px}.afm-sec:after{content:'';flex:1;height:3px;border-radius:3px;background:linear-gradient(90deg,#c7d2fe,transparent)}
+.afm-steps{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:16px}
+.afm-step{--c:#4f46e5;--c2:#a855f7;--t:#eef2ff;--d:#3730a3;position:relative;background:var(--t);border:2px solid var(--c2);border-radius:24px;padding:20px 20px 16px 80px;overflow:hidden;box-shadow:0 10px 22px -14px var(--c)}
+.afm-step.s1{--c:#2563eb;--c2:#38bdf8;--t:#eff6ff;--d:#1e40af}.afm-step.s2{--c:#059669;--c2:#34d399;--t:#ecfdf5;--d:#065f46}.afm-step.s3{--c:#ea580c;--c2:#fbbf24;--t:#fff7ed;--d:#9a3412}.afm-step.s4{--c:#7c3aed;--c2:#c084fc;--t:#f5f3ff;--d:#5b21b6}
+.afm-sn{position:absolute;left:16px;top:18px;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;font:700 24px 'Lexend',sans-serif;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 var(--d)}
+.afm-shd{font:700 22px 'Lexend',sans-serif;color:var(--d)}.afm-sd{font-size:14px;color:#475569;margin:2px 0 10px}
+.afm-meta{display:inline-block;font-size:12px;font-weight:600;background:#fff;color:var(--d);border:1px solid var(--c2);border-radius:99px;padding:3px 10px;margin-bottom:10px}
+.afm-rec{font:600 11px 'Lexend',sans-serif;background:#fde047;color:#713f12;border-radius:99px;padding:3px 9px;margin-left:6px;vertical-align:middle}
+.afm-bgico{position:absolute;right:10px;bottom:-8px;font-size:84px;opacity:.14;pointer-events:none}
+.afm-step .afm-btn{background:#fff;border-color:var(--c2);box-shadow:0 3px 0 var(--c2)}.afm-step .afm-btn.pri{background:var(--c);border-color:var(--d);box-shadow:0 3px 0 var(--d);color:#fff}
+details.afm-card summary{cursor:pointer;margin:0;list-style:none;font:700 17px 'Lexend',sans-serif}details.afm-card summary::-webkit-details-marker{display:none}details.afm-card[open] summary{margin-bottom:8px}
+.afm-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.afm-badge{display:flex;gap:8px;align-items:center;padding:8px;border:2px solid #e2e8f0;border-radius:14px;font-size:13px;background:#fff}.afm-badge.off{opacity:.4;filter:grayscale(1)}.afm-badge b{font-size:24px;font-weight:400}
+.afm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.afm-tbl{width:100%;border-collapse:collapse;font-size:14px}.afm-tbl th,.afm-tbl td{padding:6px 5px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}.afm-tbl tr.k{cursor:pointer}.afm-tbl tr.k:hover{background:var(--t)}
+.afm-al{display:inline-block;min-width:34px;text-align:center;font:700 12px 'Lexend',sans-serif;border-radius:10px;padding:2px 8px;color:#fff}
+.afm-two{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:900px){.afm-wrap{max-width:1180px}.afm-hero{grid-template-columns:1fr auto;padding:30px 34px}.afm-side{flex-direction:column}.afm-steps{grid-template-columns:1fr 1fr}.afm-hi{font-size:32px}.afm-two{grid-template-columns:1fr 1fr}#app{max-width:1180px!important}}
+@media(max-width:600px){#afmHdr{padding:0 10px}.afm-logo b{display:none}.afm-sync:not(.warn){display:none}.afm-hi{font-size:23px}.afm-step{padding-left:70px}.afm-pill{padding:5px 9px;font-size:12px}}
+/* ===== original screens: same look, CSS only ===== */
+body.afm-on #app{padding-top:6px}
+body.afm-on h1{font-size:26px;color:var(--d);border-left:6px solid var(--c);padding-left:12px}
+body.afm-on .afm-top ~ h1{display:none}
+body.afm-on .btn{font-weight:500;border-width:2px;border-radius:14px;box-shadow:0 3px 0 #cbd5e1;transition:transform .08s}
+body.afm-on .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #cbd5e1}
+body.afm-on .btn.pri{background:var(--c);border-color:var(--d);box-shadow:0 3px 0 var(--d);color:#fff;font-size:17px;padding:13px 22px}
+body.afm-on .pill,body.afm-on .chip{background:var(--t);color:var(--d);border:1px solid var(--c2)}
+body.afm-on .card.q{background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;border:0;box-shadow:0 8px 0 var(--d);padding:20px 22px;line-height:1.6}
+body.afm-on .card.q .qt{font:700 19px/1.6 'Lexend','Plus Jakarta Sans',sans-serif;color:#fff}
+body.afm-on .card.q svg.fig{background:#fff;border-radius:14px;padding:4px;margin-top:8px;max-width:100%}
+body.afm-on .card.q .plab,body.afm-on .card.q b{color:#fff}
+body.afm-on .opts{display:grid;grid-template-columns:1fr;gap:12px}
+body.afm-on .opt{display:flex;align-items:center;gap:12px;padding:16px 16px;min-height:72px;font-size:18px;border:2px solid #cbd5e1;border-radius:18px;background:#fff;box-shadow:0 3px 0 #e2e8f0;cursor:pointer;transition:transform .08s}
+body.afm-on .opt:hover{border-color:var(--c);background:var(--t);transform:translateY(-1px)}
+body.afm-on .opt .lt{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--t);color:var(--d);font:700 16px 'Lexend',sans-serif;flex:none}
+body.afm-on .opt input{display:none}body.afm-on .opt:has(input:checked){border-color:var(--c);background:var(--t);box-shadow:0 0 0 3px var(--c2)}
+@media(min-width:900px){body.afm-on .opts{grid-template-columns:1fr 1fr}}
+body.afm-on textarea,body.afm-on input[type=text]{border:2px solid #cbd5e1;border-radius:14px}
+body.afm-on textarea:focus,body.afm-on input[type=text]:focus{outline:0;border-color:var(--c);box-shadow:0 0 0 3px var(--c2)}
+body.afm-on .row.ok{animation:afmpop .4s}body.afm-on .row.no{animation:afmshake .4s}
+body.afm-on .card.fb.afm-good{background:#ecfdf5;border-color:#34d399;border-width:3px}body.afm-on .card.fb.afm-oops{background:#fff7ed;border-color:#fdba74;border-width:3px}
+.afm-qh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px;font-size:14px}.afm-qn{margin-left:auto;font:600 15px 'Lexend',sans-serif;color:#475569}
+.afm-star{background:#fef9c3;border:1px solid #fde047;color:#713f12;border-radius:99px;padding:3px 12px;font:700 13px 'Lexend',sans-serif}
+.afm-enc{font:700 22px 'Lexend',sans-serif;color:var(--d);margin:0 0 10px}
+.afm-cele{text-align:center;background:linear-gradient(180deg,#fefce8,#fff);border:2px solid #fde047;border-radius:22px;padding:16px;margin-bottom:14px}
+.afm-stars{font-size:54px;letter-spacing:6px;animation:afmpop .8s}.afm-msg2{font:700 24px 'Lexend',sans-serif;color:var(--d)}
+.afm-hide{display:none!important}
+@keyframes afmpop{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}@keyframes afmshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+body.afm-on .btns .btn.pri{animation:afmpop 1.6s 1}
+#afmWM{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.45);display:none;align-items:center;justify-content:center;padding:12px}
+.afm-wmc{background:#fff;border-radius:22px;padding:18px;max-width:520px;width:100%;max-height:88vh;overflow:auto;font-size:15px}
+@media(max-width:480px){#afmNav button{font-size:9.5px}#afmNav button b{font-size:19px}}
+/* ===== END ADD-ON (AFM) STYLES ===== */
+</style>
+
+<script id="afm-addon">
+/* ===== ADD-ON (AFM): login, header, nav, new pages, sync. Original code above is untouched; this file only wraps functions ===== */
+(function(){
+'use strict';
+const CFG=window.AFM_CONFIG||{},URL=CFG.SUPABASE_URL,KEY=CFG.SUPABASE_ANON_KEY,LEVEL='p6f';
+const $$=id=>document.getElementById(id),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LSK={ses:'afm_session',fs:'afm_fs',q:u=>'afm_q_'+u,dirty:'afm_dirty'};
+const jget=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},jset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let sess=jget(LSK.ses,null),curPage=null,syncMsg='',flushing=false,pushT=null;
+const PAGES=['home','practise','review','records'];
+const SECN={home:'Home',learn:'Learn',practise:'Practise',test:'Test',review:'Review',records:'Records',parent:'Parent'};
+const ICON={home:'🏠',learn:'📘',practise:'✏️',test:'📝',review:'🔁',records:'📈',parent:'👪'};
+const TABGO={home:'home',learn:'learn',practise:'practise',test:'tests',review:'review',records:'records',parent:'parent'};
+/* ---------- state helpers ---------- */
+function AX(){S.afm=S.afm||{};const a=S.afm;a.xp=a.xp||0;a.learned=a.learned||[];a.sent=a.sent||{};a.first=a.first||{};return a}
+const first=()=>((sess&&sess.name)||'').split(' ')[0]||'Adam';
+const lvl=()=>1+Math.floor(AX().xp/200);
+const goal=()=>S.lite?3:5;
+const today=()=>S.days[todayStr()]||{drill:0,prac:0,rev:0,eye:0};
+function toast(t){const e=$$('afmToast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
+const pctOf=(m,x)=>x>0?Math.round(100*m/x):0;
+const gr=p=>p>=75?'A':p>=30?'B':'C',al=p=>p>=75?'AL6':p>=30?'AL7':'AL8';
+const gcol=p=>p>=75?'#059669':p>=30?'#ea580c':'#dc2626';
+/* ---------- supabase (plain fetch) ---------- */
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'').slice(0,20);
+const emailFor=n=>'afm.'+slug(n)+'@example.com',pwFor=(p,n)=>'afm-'+p+'-'+slug(n);
+async function raw(path,o){o=o||{};const h=Object.assign({apikey:KEY,'Content-Type':'application/json'},o.h||{});return fetch(URL+path,{method:o.m||'GET',headers:h,body:o.b?JSON.stringify(o.b):undefined})}
+async function tok(){if(!sess)throw new Error('no session');if(sess.exp>Date.now()+60000)return sess.at;
+ const r=await raw('/auth/v1/token?grant_type=refresh_token',{m:'POST',b:{refresh_token:sess.rt}});if(!r.ok)throw new Error('refresh');
+ const j=await r.json();sess.at=j.access_token;sess.rt=j.refresh_token;sess.exp=Date.now()+j.expires_in*1000;jset(LSK.ses,sess);return sess.at}
+async function api(path,o){o=o||{};o.h=Object.assign({Authorization:'Bearer '+await tok()},o.h||{});return raw(path,o)}
+function setSess(j,name){sess={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,uid:j.user.id,name:name};jset(LSK.ses,sess)}
+async function signIn(name,pin){const r=await raw('/auth/v1/token?grant_type=password',{m:'POST',b:{email:emailFor(name),password:pwFor(pin,name)}});
+ if(!r.ok){const e=await r.json().catch(()=>({}));const err=new Error(e.error_description||e.msg||'fail');err.code=r.status;throw err}
+ setSess(await r.json(),name)}
+async function signUp(name,pin){const r=await raw('/auth/v1/signup',{m:'POST',b:{email:emailFor(name),password:pwFor(pin,name)}});
+ if(!r.ok){const e=await r.json().catch(()=>({}));const err=new Error(e.msg||e.error_description||'fail');err.code=r.status;throw err}
+ await signIn(name,pin)}
+/* ---------- login screen ---------- */
+function showLogin(msg){document.body.classList.remove('afm-on');$$('afmHdr').style.display='none';$$('afmNav').style.display='none';$$('afmView').style.display='none';
+ const L=$$('afmLogin');L.style.display='block';
+ L.innerHTML=`<div class="afm-wrap" style="max-width:460px;padding-top:18px"><div class="afm-hero" style="grid-template-columns:1fr"><div class="afm-hrow" style="margin:0"><div class="afm-mascot">🧮</div><div><div class="afm-hi" style="font-size:24px">P6 Foundation Maths</div><p class="afm-sub2">Log in to save your progress</p></div></div></div>
+ <div class="afm-card"><h2 class="afm-h">Log in</h2><label class="afm-sub">Your name (first name or nickname)</label><input id="afmN" class="afm-in" type="text" autocomplete="username" maxlength="20"><label class="afm-sub">PIN (4 to 8 numbers)</label><input id="afmP" class="afm-in" type="password" inputmode="numeric" maxlength="8" autocomplete="current-password" onkeydown="if(event.key==='Enter')AFM.login()">
+ <div id="afmLm" class="afm-msg ${msg?'err':''}">${E(msg||'')}</div>
+ <button class="afm-btn pri" onclick="AFM.login()">Log in</button> <button class="afm-btn" onclick="AFM.signup()">New here? Create my account</button>
+ <ul class="afm-ul"><li><b>Privacy:</b> use your first name or a nickname only</li><li>Do not type your full name, school or any ID number</li><li>Remember your PIN: a parent can reset it in Supabase</li><li>Your marks, times and grades are saved under this name</li></ul></div></div>`}
+function lmsg(t,ok){const e=$$('afmLm');if(!e)return;e.className='afm-msg '+(ok?'okk':'err');e.textContent=t}
+function nameOk(n,p){if(!/^[A-Za-z][A-Za-z0-9 ]{1,19}$/.test(n)){lmsg('Name: 2 to 20 letters or numbers, starting with a letter.');return false}if(!/^\d{4,8}$/.test(p)){lmsg('PIN must be 4 to 8 numbers.');return false}return true}
+const AFM={};window.AFM=AFM;
+AFM.login=async()=>{const n=$$('afmN').value.trim(),p=$$('afmP').value.trim();if(!nameOk(n,p))return;lmsg('Logging in...',1);
+ try{await signIn(n,p);await afterLogin()}catch(e){if(!navigator.onLine||e instanceof TypeError)lmsg('No internet. Connect once to log in on this device.');else if(e.code===400)lmsg('Name or PIN not correct. New here? Tap "Create my account".');else lmsg('Could not log in ('+(e.code||'error')+'). Try again.')}};
+AFM.signup=async()=>{const n=$$('afmN').value.trim(),p=$$('afmP').value.trim();if(!nameOk(n,p))return;lmsg('Creating account...',1);
+ try{await signUp(n,p);await afterLogin()}catch(e){if(!navigator.onLine||e instanceof TypeError)lmsg('No internet. Connect and try again.');else if(/regist|exist/i.test(e.message))lmsg('That name is taken. Use "Log in", or add a number to your name.');else if(e.code===422||e.code===403||/signup/i.test(e.message))lmsg('Sign-ups are switched off. Ask your parent to turn them on in Supabase.');else lmsg('Could not create account ('+(e.code||'error')+').')}};
+AFM.logout=async()=>{$$('afmGear').style.display='none';if(jget(LSK.dirty,0)&&navigator.onLine)await pushState();
+ if(jget(LSK.dirty,0)||pendingQ().length){modal(`<h2>Log out?</h2><ul><li>Some progress has not reached the cloud yet</li><li>Log in again on this device when online to finish saving</li></ul><div class="btns"><button class="btn" onclick="A.close()">Stay</button><button class="btn pri" onclick="AFM.out2()">Log out anyway</button></div>`);return}AFM.out2()};
+AFM.out2=()=>{closeModal&&closeModal();sess=null;try{localStorage.removeItem(LSK.ses)}catch(e){}curPage=null;showLogin()};
+/* ---------- adopt state per user ---------- */
+async function adopt(){let srv=null;try{const r=await api('/rest/v1/afm_state?user_id=eq.'+sess.uid+'&select=state');if(r.ok){const j=await r.json();srv=j[0]&&j[0].state}}catch(e){}
+ const mine=S.afmUid===sess.uid,legacy=!S.afmUid;
+ if(srv){const sm=srv.mod||0,lm=S.mod||0;
+  if(mine&&lm>=sm){}else if(legacy&&(S.att&&S.att.length)&&lm>sm){}else{const keep=S.lite;S=Object.assign(fresh(),srv);if(S.lite==null)S.lite=keep}}
+ else if(!mine&&!legacy){S=fresh()}
+ S.afmUid=sess.uid;AX();save();try{await api('/rest/v1/afm_profiles?on_conflict=user_id',{m:'POST',h:{Prefer:'resolution=merge-duplicates'},b:{user_id:sess.uid,display_name:sess.name,level:LEVEL,daily_goal:goal()}})}catch(e){}}
+async function afterLogin(){await adopt();$$('afmLogin').style.display='none';start()}
+/* ---------- push state + attempts ---------- */
+async function pushState(){if(!sess||!navigator.onLine)return false;try{
+ const r=await api('/rest/v1/afm_state?on_conflict=user_id',{m:'POST',h:{Prefer:'resolution=merge-duplicates'},b:{user_id:sess.uid,state:S,updated_at:new Date().toISOString()}});
+ if(r.ok){jset(LSK.dirty,0);syncMsg='';hdr();return true}}catch(e){}hdr();return false}
+const pendingQ=()=>sess?jget(LSK.q(sess.uid),[]):[];
+function enqueue(row){if(!sess)return;const q=pendingQ();q.push(row);jset(LSK.q(sess.uid),q);flushSoon()}
+async function flush(){if(flushing||!sess||!navigator.onLine)return;flushing=true;try{scanTests();
+ let q=pendingQ();while(q.length){const part=q.slice(0,50);
+  const r=await api('/rest/v1/afm_attempts?on_conflict=user_id,client_id',{m:'POST',h:{Prefer:'resolution=ignore-duplicates,return=minimal'},b:part});
+  if(!r.ok)break;q=q.slice(part.length);jset(LSK.q(sess.uid),q)}
+ if(jget(LSK.dirty,0))await pushState()}catch(e){}flushing=false;hdr()}
+let fT;function flushSoon(){clearTimeout(fT);fT=setTimeout(flush,1500);hdr()}
+function mkRow(kind,ref,topic,m,x,secs,t,data){const p=pctOf(m,x);return{client_id:kind+'-'+t+'-'+Math.random().toString(36).slice(2,7),user_id:sess.uid,level:LEVEL,kind,ref:ref||null,topic:topic||null,score:m,max:x,pct:p,grade:x>0?gr(p)+' ('+al(p)+')':null,secs:secs==null?null:Math.round(secs),data:data||{},created_at:new Date(t).toISOString()}}
+function scanTests(){if(!sess||!S.tests)return;const a=AX();Object.keys(S.tests).forEach(id=>(S.tests[id].hist||[]).forEach(h=>{if(h&&h.t&&!a.sent[h.t]){a.sent[h.t]=1;enqueue(mkRow('test',id,null,h.got,h.max,h.secs,h.t,{tabs:h.tabs||0,papers:h.pr||null}))}}))}
+/* ---------- wrappers around original functions ---------- */
+function wrap(){
+ const go0=go,render0=render,save0=save,add0=addAtt,ss0=startSession,nav0=setNav;
+ go=function(v,a){if(!sess){showLogin();return}
+  if(PAGES.indexOf(v)>=0){view=v;varg=a;Sx=null;cur=null;if(T&&T.timer){}showPage(v);return}
+  leavePage();go0(v,a)};
+ render=function(){if(!sess)return;leavePage();render0();if(view==='topic'&&varg){const a=AX();if(a.learned.indexOf(varg)<0){a.learned.push(varg);save()}}scanTests();deco()};
+ save=function(){S.mod=Date.now();if(sess)S.afmUid=sess.uid;save0();if(sess){jset(LSK.dirty,1);clearTimeout(pushT);pushT=setTimeout(()=>pushState(),3000);hdr()}};
+ addAtt=function(r){const full=r.mx>0&&r.m>=r.mx&&r.mode!=='eye';if(full){const a=AX();a.xp+=10;a.first.correct=a.first.correct||Date.now()}add0(r);if(sess&&r.mx>0)enqueue(mkRow(r.mode||'practice',r.g,r.tp,r.m,r.mx,r.s,r.t||Date.now(),{h:r.h||0,lt:r.lt?1:0}));hdr()};
+ startSession=function(m,i,t,tp){leavePage();ss0(m,i,t,tp)};
+ setNav=function(on){nav0(on);if(sess)$$('afmNav').style.display=on?'flex':'none'};
+ /* turn the old cloud sync off: this add-on has its own */
+ try{CS=null}catch(e){}try{cPush=async()=>false}catch(e){}try{cSync=async()=>{}}catch(e){}
+ try{cloudCard=()=>''}catch(e){}
+}
+function leavePage(){curPage=null;$$('afmView').style.display='none';$$('app').style.display=''}
+/* ---------- header, nav, gear ---------- */
+function mount(){
+ const h=document.createElement('div');h.id='afmHdr';h.innerHTML='<div class="afm-logo"><span>🧮</span><b>P6 Foundation Maths</b></div><div class="afm-pills" id="afmPills"></div>';
+ const g=document.createElement('div');g.id='afmGear';
+ const n=document.createElement('div');n.id='afmNav';n.innerHTML=Object.keys(TABGO).map(k=>`<button data-t="${k}" onclick="go('${TABGO[k]}')"><b>${ICON[k]}</b>${SECN[k]}</button>`).join('');
+ const v=document.createElement('div');v.id='afmView';const l=document.createElement('div');l.id='afmLogin';const t=document.createElement('div');t.id='afmToast';
+ const w=document.createElement('div');w.id='afmWM';w.onclick=e=>{if(e.target===w)w.style.display='none'};
+ document.body.append(h,g,n,v,l,t,w);
+ document.addEventListener('click',e=>{if(!e.target.closest('#afmGear,.afm-gearb'))$$('afmGear').style.display='none'});
+}
+function hdr(){if(!sess)return;const q=pendingQ().length,off=!navigator.onLine,dirty=jget(LSK.dirty,0);
+ const st=off?'Offline'+(q||dirty?' · saving later':''):(q||dirty)?'Saving...':'Synced';const warn=off||q||dirty;
+ $$('afmPills').innerHTML=`<span class="afm-pill">🔥 ${streak()}</span><span class="afm-pill">⭐ ${AX().xp} · Lv ${lvl()}</span><span class="afm-sync ${warn?'warn':''}">${st}</span><button class="afm-gearb" onclick="AFM.gear()" aria-label="Menu">⚙️</button>`;
+ $$('afmNav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===document.body.dataset.sec))}
+AFM.gear=()=>{const g=$$('afmGear');if(g.style.display==='block'){g.style.display='none';return}
+ g.innerHTML=`<div class="afm-fsr"><b>Text size</b><span><button class="afm-btn" onclick="AFM.fs(-10)">A-</button><button class="afm-btn" onclick="AFM.fs(10)">A+</button></span></div><div class="afm-sub" style="margin-bottom:8px">Now ${fsz()}%</div><div class="afm-sub" style="margin-bottom:8px">Logged in as <b>${E(sess.name)}</b></div><button class="afm-btn warn" onclick="AFM.logout()">Log out</button>`;g.style.display='block'};
+const fsz=()=>jget(LSK.fs,100);
+function applyFs(){const z=fsz()/100;['app','afmView'].forEach(i=>{const e=$$(i);if(e)e.style.zoom=z})}
+AFM.fs=d=>{jset(LSK.fs,Math.max(80,Math.min(220,fsz()+d)));applyFs();AFM.gear();AFM.gear()};
+/* ---------- section + decoration of original screens ---------- */
+function secNow(){if(curPage)return curPage;if(Sx)return Sx.mode==='review'?'review':'practise';return({learn:'learn',topic:'learn',guide:'learn',tests:'test',result:'test',parent:'parent'})[view]||'home'}
+function setSec(){document.body.dataset.sec=secNow()}
+const TITLES={learn:['Learn','Read the notes, then practise'],topic:['Topic notes','Read, then try the questions'],guide:["Marker's Guide","What the marker looks for"],tests:['Test yourself','Timed papers, like the real exam'],result:['Result','See where your marks came from'],parent:['Parent','PIN-locked area']};
+function topBar(t,s,back){return `<div class="afm-top"><div class="afm-tt"><h2 class="afm-h">${E(t)}</h2><div class="afm-sub">${E(first())} · Level ${lvl()}${s?' · '+E(s):''}</div></div>${back?'<button class="afm-back" onclick="go(\'home\')">← Hub</button>':''}</div>`}
+const MODEN={practice:'Practice',drill:'Speed drill',review:'Mixed review',eye:"Marker's Eye"};
+let busy=false;
+function deco(){if(!sess||busy)return;busy=true;obs.disconnect();try{setSec();const app=$$('app');
+ if(app.style.display!=='none'&&!app.querySelector(':scope>.afm-top,:scope>.afm-qh')){
+  const bar=app.querySelector(':scope>.bar');
+  if(Sx&&bar&&Sx.items&&(Sx.res.length<Sx.items.length||bar.textContent.indexOf('done')<0)){
+   const n=Sx.items.length,i=Math.min(Sx.i,n-1),good=Sx.res.filter(x=>x.m>=x.mx).length;
+   bar.classList.add('afm-hide');
+   bar.insertAdjacentHTML('beforebegin',`<div class="afm-qh"><span class="afm-chip">${E(MODEN[Sx.mode]||Sx.mode)}</span><span class="afm-star">⭐ ${good}</span><button class="afm-btn" onclick="A.quit()">✕ Stop</button><span class="afm-qn">Question ${i+1} / ${n}</span></div><div class="afm-bar thick"><i style="width:${Math.round(100*i/n)}%"></i></div>`)}
+  else if(Sx&&bar&&Sx.res.length>=Sx.items.length){
+   bar.classList.add('afm-hide');const m=Sx.res.reduce((a,x)=>a+x.m,0),x=Sx.res.reduce((a,y)=>a+y.mx,0),p=pctOf(m,x),st=p>=75?3:p>=50?2:1;
+   bar.insertAdjacentHTML('beforebegin',topBar(Sx.title||'Done','Session finished',1)+`<div class="afm-cele"><div class="afm-stars">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div><div class="afm-msg2">${p>=75?'Great job!':p>=50?'Good work, keep going!':'Nice try. Mistakes help you grow!'}</div><div class="afm-sub">Score ${m} / ${x} · Indicative grade <b style="color:${gcol(p)}">${gr(p)} (${al(p)})</b></div><div class="afm-sub">Not an official grade.</div>${m<x?'<button class="afm-btn pri" onclick="A.today(\'rev\')">🔁 Redo my mistakes</button>':'<button class="afm-btn pri" onclick="go(\'tests\')">📝 Try a test</button>'}</div>`)}
+  else if(!Sx&&view!=='home'&&!(T&&view==='tests'&&app.querySelector('.bar'))){const t=TITLES[view]||[SECN[secNow()],''];let ttl=t[0];if(view==='topic'){const o=TOPICS.find(z=>z.id===varg);if(o)ttl=o.n}
+   app.insertAdjacentHTML('afterbegin',topBar(ttl,t[1],1));
+   if(view==='learn'&&!app.querySelector('.afm-gl'))app.insertAdjacentHTML('beforeend','<div class="btns afm-gl"><button class="afm-btn" onclick="go(\'guide\')">✍️ Marker\'s Guide</button></div>')}
+  if(view==='parent'&&!Sx&&Date.now()<parentUntil&&!app.querySelector('.afm-csv'))app.insertAdjacentHTML('beforeend',`<div class="card afm-csv"><h2>Export for the teacher or parent</h2><ul class="afm-ul"><li>CSV opens in Excel or Google Sheets</li><li>Has every attempt: date, type, topic, score, time</li></ul><div class="btns"><button class="afm-btn pri" onclick="AFM.csv()">Download CSV</button></div><h2 style="margin-top:12px">Reminders</h2><ul class="afm-ul"><li>The free Supabase project pauses after about 7 days of no use</li><li>If login fails after a break, open supabase.com, then Restore project</li><li>Do a JSON backup above once a month</li></ul></div>`)}
+ const gf=app.querySelectorAll('.card.fb');gf.forEach(c=>{if(!c.classList.contains('afm-good')&&!c.classList.contains('afm-oops')){const ok=/✓|correct|well done|great|good/i.test((c.querySelector('h2,h3,b')||c).textContent)&&!/not|wrong|check again|oops/i.test((c.querySelector('h2,h3,b')||c).textContent);c.classList.add(ok?'afm-good':'afm-oops')}});
+ hdr();applyFs()}catch(e){console.warn('afm deco',e)}
+ busy=false;obs.observe($$('app'),{childList:true})}
+const obs=new MutationObserver(()=>deco());
+/* ---------- own pages ---------- */
+function recommended(){const a=AX(),d=today();if(!a.learned.length)return 1;if((d.prac||0)<goal())return 2;if((d.rev||0)<3)return 4;return 3}
+function dueCount(){return Object.keys(S.gs||{}).filter(k=>S.gs[k].n&&S.gs[k].due<=Date.now()).length}
+function testStats(){const ids=Object.keys(S.tests||{}).filter(i=>(S.tests[i].hist||[]).length);return ids.length}
+function nextTest(){const d=TESTS.find(t=>!(S.tests[t.id]&&S.tests[t.id].hist&&S.tests[t.id].hist.length)&&!lockReason(t));return d}
+function badges(){const a=AX(),att=S.att||[],okc=att.filter(x=>x.mx>0&&x.m>=x.mx).length,st=streak(),tests=testStats();
+ return[['🌱','First correct answer',okc>=1],['🔥','3-day streak',st>=3],['🏅','7-day streak',st>=7],['💯','50 correct answers',okc>=50],['🚀','Level 3',lvl()>=3],['📖','Read 3 topics',a.learned.length>=3],['🎓','Read all topics',a.learned.length>=TOPICS.length],['📝','First test done',tests>=1],['🏆','Prelim done',!!(S.tests.prelim&&S.tests.prelim.hist&&S.tests.prelim.hist.length)],['🥇','Scored AL6 on a test',Object.keys(S.tests||{}).some(i=>(S.tests[i].hist||[]).some(h=>pctOf(h.got,h.max)>=75))]]}
+const PG={};
+PG.home=()=>{const d=today(),ft=focusTopic(),rec=recommended(),a=AX(),g=goal(),done=Math.min(d.prac||0,g),pc=Math.round(100*done/g),nt=nextTest(),due=dueCount();
+ const rt=['','Start learning','Continue practising','Do a test','Fix my mistakes'][rec];
+ const recTag=n=>rec===n?'<span class="afm-rec">⭐ Recommended today</span>':'';
+ const act=['','go(\'learn\')','A.practice(\''+ft+'\')','go(\'tests\')','A.today(\'rev\')'][rec];
+ return`<div class="afm-wrap"><div class="afm-hero"><div><div class="afm-hrow"><div class="afm-mascot">🦉</div><div><div class="afm-hi">Hi, ${E(first())}! 👋</div><p class="afm-sub2">Today: ${E(tName(ft))} needs the most love</p></div></div>
+  <button class="afm-cta" onclick="${act}">${rec===2&&done>0?'Continue: '+rt:rt}<small>${rec===2?tName(ft)+' · '+g+' questions':'Step '+rec+' of 4'}</small></button>
+  <div class="afm-lv"><span class="sel">P6 Foundation</span><span>Level ${lvl()}</span><span>⭐ ${a.xp} XP</span><span>🔥 ${streak()} day${streak()===1?'':'s'}</span></div></div>
+  <div class="afm-side"><div class="afm-ring" style="--p:${pc}"><div><b>${done}/${g}</b><span>questions today</span></div></div></div></div>
+ <div class="afm-sec">Follow these 4 steps</div><div class="afm-steps">
+ <div class="afm-step s1"><div class="afm-sn">1</div><div class="afm-shd">Learn ${recTag(1)}</div><div class="afm-sd">Read the topic notes and worked examples first.</div><span class="afm-meta">${a.learned.length} / ${TOPICS.length} topics read</span><br><button class="afm-btn pri" onclick="go('learn')">📘 Open notes</button><div class="afm-bgico">📘</div></div>
+ <div class="afm-step s2"><div class="afm-sn">2</div><div class="afm-shd">Practise ${recTag(2)}</div><div class="afm-sd">Show your working, the way the marker likes it.</div><span class="afm-meta">${done} / ${g} questions today</span><br><button class="afm-btn pri" onclick="A.practice('${ft}')">✏️ ${E(tName(ft))}</button><button class="afm-btn" onclick="go('practise')">All topics</button><div class="afm-bgico">✏️</div></div>
+ <div class="afm-step s3"><div class="afm-sn">3</div><div class="afm-shd">Test yourself ${recTag(3)}</div><div class="afm-sd">Timed papers: topic reviews, mini-tests, WA, Prelim, Mock.</div><span class="afm-meta">${testStats()} test${testStats()===1?'':'s'} done${nt?' · next: '+E(nt.name):''}</span><br><button class="afm-btn pri" onclick="go('tests')">📝 Open tests</button><div class="afm-bgico">⏱️</div></div>
+ <div class="afm-step s4"><div class="afm-sn">4</div><div class="afm-shd">Review &amp; fix ${recTag(4)}</div><div class="afm-sd">Redo the questions you got wrong, then check your records.</div><span class="afm-meta">${due} question type${due===1?'':'s'} due for review</span><br><button class="afm-btn pri" onclick="A.today('rev')">🔁 Redo mistakes</button><button class="afm-btn" onclick="go('records')">📈 Records</button><div class="afm-bgico">🔁</div></div></div>
+ <div class="afm-sec">My badges</div><div class="afm-card"><div class="afm-badges">${badges().map(b=>`<div class="afm-badge ${b[2]?'':'off'}"><b>${b[0]}</b><span>${b[1]}</span></div>`).join('')}</div></div>
+ <details class="afm-card"><summary>💡 Tips (tap to open)</summary><ul class="afm-ul"><li>Write your working before the answer</li><li>Always write the unit (cm², $, kg)</li><li>Read the question twice: what is it asking for?</li><li>Tap a maths word in a question to see its meaning</li><li>A few questions every day beats a big cram</li></ul></details>
+ <details class="afm-card"><summary>👤 Account (tap to open)</summary><ul class="afm-ul"><li>Name: <b>${E(sess.name)}</b></li><li>Level: P6 Foundation</li><li>Status: ${E($$('afmPills').querySelector('.afm-sync').textContent)}</li><li>Free Supabase pauses after about 7 days of no use</li><li>Install: browser menu, then Add to Home screen</li></ul><button class="afm-btn" onclick="AFM.sync()">🔄 Sync now</button> <button class="afm-btn" onclick="AFM.csv()">⬇️ Download CSV</button> <button class="afm-btn warn" onclick="AFM.logout()">Log out</button></details></div>`};
+PG.practise=()=>{const ft=focusTopic();return`<div class="afm-wrap">${topBar('Practise','Pick a topic · '+goal()+' questions each',1)}<div class="afm-two">`+TOPICS.map(t=>{const m=Math.round(100*mastery(t.id));return`<div class="afm-card"><div class="afm-h">${E(t.n)}${t.id===ft?'<span class="afm-rec">⭐ Recommended</span>':''}</div><div class="afm-bar"><i style="width:${m}%"></i></div><div class="afm-sub" style="margin:4px 0 8px">Mastery ${m}%</div><button class="afm-btn pri" onclick="A.practice('${t.id}')">✏️ Practise</button><button class="afm-btn" onclick="go('topic','${t.id}')">📘 Notes</button></div>`}).join('')+
+ `<div class="afm-card"><div class="afm-h">⚡ Speed drill</div><div class="afm-sub">8 quick questions, no calculator</div><button class="afm-btn pri" onclick="A.today('drill')">Start drill</button></div><div class="afm-card"><div class="afm-h">🔍 Marker's Eye</div><div class="afm-sub">Spot what the marker would mark down</div><button class="afm-btn pri" onclick="A.today('eye')">Start</button></div></div></div>`};
+PG.review=()=>{const due=dueCount(),weak=TOPICS.slice().sort((a,b)=>mastery(a.id)-mastery(b.id)).slice(0,4);
+ return`<div class="afm-wrap">${topBar('Review & fix','Redo what went wrong',1)}<div class="afm-card"><div class="afm-h">🔁 Redo my mistakes</div><ul class="afm-ul"><li>${due} question type${due===1?'':'s'} due for review</li><li>3 mixed questions, new numbers each time</li></ul><button class="afm-btn pri" onclick="A.today('rev')">Start review</button></div><div class="afm-card"><div class="afm-h">Weakest topics</div>${weak.map(t=>`<div style="margin:8px 0"><b>${E(t.n)}</b> <span class="afm-sub">${Math.round(100*mastery(t.id))}%</span><div class="afm-bar"><i style="width:${Math.round(100*mastery(t.id))}%"></i></div><button class="afm-btn" onclick="A.practice('${t.id}')">✏️ Practise</button> <button class="afm-btn" onclick="go('topic','${t.id}')">📘 Notes</button></div>`).join('')}</div><div class="afm-card"><div class="afm-h">Retry a test</div><ul class="afm-ul"><li>Open Test, then pick a finished test to try again</li><li>Your first score is kept</li></ul><button class="afm-btn" onclick="go('tests')">📝 Open tests</button></div></div>`};
+function trendSvg(){const by={};(S.att||[]).forEach(x=>{if(x.mode==='eye'||!x.mx)return;const b=by[x.d]=by[x.d]||[0,0];b[0]+=x.m;b[1]+=x.mx});const ds=Object.keys(by).sort().slice(-30);
+ if(ds.length<2)return'<div class="afm-sub">Do practice on 2 different days to see your trend.</div>';
+ const W=640,H=200,P=30,pts=ds.map((d,i)=>[P+i*(W-2*P)/(ds.length-1),H-P-(H-2*P)*by[d][0]/by[d][1],Math.round(100*by[d][0]/by[d][1]),d]);
+ const y=p=>H-P-(H-2*P)*p/100;
+ return`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto"><line x1="${P}" x2="${W-P}" y1="${y(75)}" y2="${y(75)}" stroke="#059669" stroke-dasharray="5 4"/><text x="${W-P}" y="${y(75)-4}" font-size="11" text-anchor="end" fill="#059669">AL6 (75%)</text><line x1="${P}" x2="${W-P}" y1="${y(30)}" y2="${y(30)}" stroke="#ea580c" stroke-dasharray="5 4"/><text x="${W-P}" y="${y(30)-4}" font-size="11" text-anchor="end" fill="#ea580c">AL7 (30%)</text><polyline fill="none" stroke="#0d9488" stroke-width="3" points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>${pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="#0d9488"><title>${p[3]}: ${p[2]}%</title></circle>`).join('')}<text x="${P}" y="${H-8}" font-size="11" fill="#64748b">${ds[0]}</text><text x="${W-P}" y="${H-8}" font-size="11" text-anchor="end" fill="#64748b">${ds[ds.length-1]}</text></svg>`}
+PG.records=()=>{const att=(S.att||[]).slice(-40).reverse(),rows=[];Object.keys(S.tests||{}).forEach(id=>(S.tests[id].hist||[]).forEach((h,i)=>{const def=TESTS.find(t=>t.id===id);rows.push({t:h.t,id,i,n:def?def.name:id,got:h.got,max:h.max,secs:h.secs})}));rows.sort((a,b)=>b.t-a.t);
+ const weak=TOPICS.slice().sort((a,b)=>mastery(a.id)-mastery(b.id)).slice(0,3);
+ return`<div class="afm-wrap">${topBar('Records','Your marks over time',1)}<div class="afm-card"><div class="afm-h">Trend (last 30 days)</div>${trendSvg()}<div class="afm-sub">Indicative grades only: not an official grade.</div></div>
+ <div class="afm-two"><div class="afm-card"><div class="afm-h">Tests</div>${rows.length?`<table class="afm-tbl"><tr><th>Test</th><th>Score</th><th>Grade</th></tr>${rows.map(r=>{const p=pctOf(r.got,r.max);return`<tr class="k" onclick="go('result',{id:'${r.id}',i:${r.i}})"><td>${E(r.n)}<div class="afm-sub">${new Date(r.t).toLocaleDateString()} · ${Math.round((r.secs||0)/60)} min</div></td><td>${r.got}/${r.max}</td><td><span class="afm-al" style="background:${gcol(p)}">${gr(p)} · ${al(p)}</span></td></tr>`}).join('')}</table>`:'<div class="afm-sub">No tests done yet.</div>'}</div>
+ <div class="afm-card"><div class="afm-h">Weak topics</div>${weak.map(t=>`<div style="margin:6px 0"><b>${E(t.n)}</b> <span class="afm-sub">${Math.round(100*mastery(t.id))}%</span><br><button class="afm-btn" onclick="A.practice('${t.id}')">✏️ Practise</button></div>`).join('')}</div></div>
+ <div class="afm-card"><div class="afm-h">Latest attempts</div>${att.length?`<table class="afm-tbl"><tr><th>Date</th><th>Type</th><th>Topic</th><th>Score</th><th>Time</th></tr>${att.map(x=>`<tr><td>${E(x.d)}</td><td>${E(MODEN[x.mode]||x.mode)}</td><td>${E(x.tp?tName(x.tp):'')}</td><td>${x.m}/${x.mx}</td><td>${x.s!=null?x.s+'s':''}</td></tr>`).join('')}</table>`:'<div class="afm-sub">Nothing yet. Do a practice!</div>'}<button class="afm-btn" onclick="AFM.csv()">⬇️ Download CSV</button></div></div>`};
+function showPage(v){curPage=v;view=v;$$('app').style.display='none';const V=$$('afmView');V.style.display='block';setSec();V.innerHTML=PG[v]();hdr();applyFs();window.scrollTo(0,0)}
+AFM.sync=async()=>{toast('Syncing...');jset(LSK.dirty,1);await flush();toast(jget(LSK.dirty,0)||pendingQ().length?'Could not sync. Will retry.':'All saved ✓');hdr()};
+AFM.csv=()=>{const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"',L=[['date','kind','topic','generator','score','max','percent','seconds'].join(',')];
+ (S.att||[]).forEach(x=>L.push([x.d,x.mode,x.tp,x.g,x.m,x.mx,pctOf(x.m,x.mx),x.s].map(q).join(',')));
+ Object.keys(S.tests||{}).forEach(id=>(S.tests[id].hist||[]).forEach(h=>L.push([new Date(h.t).toISOString().slice(0,10),'test',id,'',h.got,h.max,pctOf(h.got,h.max),h.secs].map(q).join(','))));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\n')],{type:'text/csv'}));a.download='AFM_'+sess.name+'_attempts_'+todayStr()+'.csv';a.click()};
+/* ---------- tap-a-word meanings ---------- */
+const GL={fraction:['A part of a whole','Written as top number over bottom number'],numerator:['The top number of a fraction','Tells how many parts we have'],denominator:['The bottom number of a fraction','Tells how many equal parts the whole has'],equivalent:['Has the same value','Example: 1/2 and 2/4'],simplest:['Lowest terms: top and bottom cannot be divided any more'],mixed:['A whole number and a fraction together','Example: 2 1/2'],decimal:['A number with a decimal point','Example: 0.75'],percentage:['Out of 100','Example: 25% = 25 out of 100'],percent:['Out of 100'],discount:['Money taken off the price'],gst:['Goods and Services Tax','An extra % added to the price'],interest:['Extra money earned or paid on money'],average:['Total divided by the number of items'],total:['Everything added together'],difference:['How much bigger or smaller: subtract'],ratio:['Compares two or more amounts','Example: 2 : 3'],share:['Divide into parts'],remainder:['What is left after taking away'],volume:['How much space a 3D shape fills','Unit: cm³ or ℓ'],capacity:['How much liquid a container can hold'],area:['The size of a flat surface','Unit: cm² or m²'],perimeter:['The distance around a shape'],base:['The side a triangle stands on','The height is at right angles to it'],height:['The straight-up distance, at 90° to the base'],triangle:['A shape with 3 sides','Area = ½ × base × height'],rectangle:['4 sides, 4 right angles','Area = length × breadth'],square:['4 equal sides, 4 right angles'],cuboid:['A box shape with 6 faces'],cube:['A cuboid where all sides are equal'],angle:['The turn between two lines','Measured in degrees (°)'],isosceles:['A triangle with 2 equal sides','The two base angles are equal'],equilateral:['A triangle with 3 equal sides','Each angle is 60°'],parallel:['Lines that never meet'],perpendicular:['Lines that meet at 90°'],vertically:['Vertically opposite angles are equal'],'pie':['A circle chart split into sectors','All the parts add up to 360° or 100%'],sector:['A slice of a pie chart'],factor:['A number that divides another exactly','Factors of 6: 1, 2, 3, 6'],multiple:['Numbers in a times table','Multiples of 3: 3, 6, 9'],prime:['A number with exactly 2 factors'],estimate:['A close guess using easy numbers'],approximately:['About; not exact'],altogether:['In total: add'],each:['For every one'],twice:['2 times'],half:['Divide by 2'],quarter:['Divide by 4, or 1/4'],remaining:['What is left'],unit:['Always write it: cm, kg, $, ℓ'],round:['Make a number simpler','Look at the next digit: 5 or more goes up']};
+function wordAt(x,y){let n,o;if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);if(!r)return'';n=r.startContainer;o=r.startOffset}else if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);if(!p)return'';n=p.offsetNode;o=p.offset}else return'';
+ if(!n||n.nodeType!==3)return'';const t=n.textContent;let a=o,b=o;while(a>0&&/[A-Za-z]/.test(t[a-1]))a--;while(b<t.length&&/[A-Za-z]/.test(t[b]))b++;return t.slice(a,b).toLowerCase()}
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.card.q .qt,.plab,.afm-gl2');if(!el||e.target.closest('input,button,textarea'))return;
+ let w=wordAt(e.clientX,e.clientY);if(!w)return;const c=[w,w.replace(/s$/,''),w.replace(/es$/,''),w.replace(/ies$/,'y'),w.replace(/ed$/,''),w.replace(/ly$/,'')].find(k=>GL[k]);if(!c)return;
+ const m=$$('afmWM');m.innerHTML=`<div class="afm-wmc"><h2 class="afm-h" style="font-size:22px">${E(c)}</h2><ul class="afm-ul">${GL[c].map(l=>`<li>${E(l)}</li>`).join('')}</ul><button class="afm-btn pri" style="margin-top:12px" onclick="document.getElementById('afmWM').style.display='none'">Got it</button></div>`;m.style.display='flex'});
+/* ---------- start ---------- */
+function start(){document.body.classList.add('afm-on');$$('afmHdr').style.display='flex';scanTests();setNav(true);hdr();go(view==='tests'&&S.active&&Object.keys(S.active).length?'tests':'home');flush();
+ if(navigator.serviceWorker&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+function boot(){mount();wrap();obs.observe($$('app'),{childList:true});
+ window.addEventListener('online',()=>{hdr();flush()});window.addEventListener('offline',hdr);setInterval(()=>{if(sess){flush();hdr()}},20000);
+ window.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&sess&&jget(LSK.dirty,0))pushState()});
+ if(sess){if(S.afmUid&&S.afmUid!==sess.uid){showLogin();sess=null;return}S.afmUid=sess.uid;start();adopt().then(()=>{if(!curPage&&!Sx)go(view==='tests'||view==='learn'?view:'home');else hdr()})}else showLogin()}
+boot();
+})();
+/* ===== END ADD-ON (AFM) SCRIPT ===== */
+</script>
+
+</body></html>
